@@ -34,9 +34,11 @@ local. El hub físico, su alimentación y cables siguen pendientes de ensayo.
 Verificación remota del código en commit `2648c180660a1f2af7e08f8c7fc1672b3fcb548e`:
 [GitHub Actions 40852841350](https://github.com/carloscastrillo/BioPulso/actions/runs/40852841350),
 con resultado `success` en software, firmware sensor y firmware camera.
-Esa ejecución corresponde a la versión anterior al hub. La revisión del hub tiene
-pruebas locales propias y amplía la matriz de CI; su resultado remoto se registra
-después de publicar. No se reutiliza una compilación previa como prueba del hub.
+Esa ejecución corresponde a la versión anterior al hub. La revisión del hub,
+commit `5a5d2575a88050a0984dad31c01a014bbf9104ad`, tiene verificación remota propia:
+[GitHub Actions 40871282816](https://github.com/carloscastrillo/BioPulso/actions/runs/40871282816).
+Resultado `success` en software (58 pruebas), nodo individual, hub de cuatro puntos
+y cámara. La revisión conserva el contrato de API. La validación física sigue pendiente.
 Se comprobaron además enlaces locales y ausencia de archivos privados/clave local
 en los archivos versionados. El repositorio personal está configurado como privado.
 
