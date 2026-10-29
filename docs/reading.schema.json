@@ -1,0 +1,166 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "node_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,47}$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "boot_id": {
+      "pattern": "^[a-zA-Z0-9-]{8,64}$",
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "uptime_ms": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Uptime Ms",
+      "type": "integer"
+    },
+    "soil_raw": {
+      "anyOf": [
+        {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Soil Raw"
+    },
+    "soil_moisture_pct": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Soil Moisture Pct"
+    },
+    "soil_temp_c": {
+      "anyOf": [
+        {
+          "maximum": 125,
+          "minimum": -55,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Soil Temp C"
+    },
+    "air_temp_c": {
+      "anyOf": [
+        {
+          "maximum": 125,
+          "minimum": -40,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Air Temp C"
+    },
+    "air_humidity_pct": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Air Humidity Pct"
+    },
+    "illuminance_lux": {
+      "anyOf": [
+        {
+          "maximum": 200000,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Illuminance Lux"
+    },
+    "rssi_dbm": {
+      "anyOf": [
+        {
+          "maximum": 0,
+          "minimum": -127,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rssi Dbm"
+    },
+    "calibration_id": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Id"
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "maxLength": 40,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed At"
+    }
+  },
+  "required": [
+    "schema_version",
+    "node_id",
+    "boot_id",
+    "sequence",
+    "uptime_ms"
+  ],
+  "title": "Reading",
+  "type": "object"
+}

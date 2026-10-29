@@ -1,13 +1,13 @@
 # BioPulso — plan de entrega
 
 - [x] Elegir nombre con el usuario y verificar acceso a su cuenta personal.
-- [ ] Contrastar sensores, límites agronómicos, costes y diseño exterior con fuentes primarias.
-- [ ] Definir contrato de datos versionado, identificación de nodos y seguridad.
-- [ ] Construir servidor local, panel, perfiles de plantas y simulador multinodo.
-- [ ] Implementar firmware de nodo ESP32 y cámara opcional.
-- [ ] Implementar análisis calibrado de ocupación de trampa y sus pruebas.
-- [ ] Entregar BOM, cableado, carcasa paramétrica y guía de montaje/calibración.
-- [ ] Ejecutar pruebas de software, compilaciones y demostración de extremo a extremo.
+- [x] Contrastar sensores, límites agronómicos, costes y diseño exterior con fuentes primarias.
+- [x] Definir contrato de datos versionado, identificación de nodos y seguridad.
+- [x] Construir servidor local, panel, perfiles de plantas y simulador multinodo.
+- [x] Implementar firmware de nodo ESP32 y cámara opcional.
+- [x] Implementar análisis calibrado de ocupación de trampa y sus pruebas.
+- [x] Entregar BOM, cableado, carcasa paramétrica y guía de montaje/calibración.
+- [x] Ejecutar pruebas de software, compilaciones y demostración de extremo a extremo.
 - [ ] Revisar privacidad y secretos, publicar commits y verificar remoto.
 
 ## Alcance y límites
@@ -19,4 +19,6 @@ como posible anfitrión Linux futuro, sin modificar la consola en esta entrega.
 
 ## Revisión
 
-Pendiente de pruebas y resultados concretos.
+57 pruebas pasadas, ambos firmwares compilados, ocho STL cerrados y demo HTTP con
+cuatro nodos. Navegador de escritorio/móvil comprobado. Las validaciones físicas
+siguen pendientes y constan en docs/field-validation.md. Publicación y CI en curso.

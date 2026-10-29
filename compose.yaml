@@ -1,0 +1,17 @@
+services:
+  biopulso:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      BIOPULSO_ADMIN_TOKEN: ${BIOPULSO_ADMIN_TOKEN:?Define una clave aleatoria de al menos 32 caracteres}
+    volumes:
+      - biopulso-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  biopulso-data:

@@ -1,0 +1,10 @@
+.git
+.venv
+.tools
+data
+firmware
+hardware
+tests
+research_notes
+*.log
+.env

@@ -1,0 +1,8 @@
+[
+  {"id":"generic","name":"Planta sin identificar","scientific_name":"","guidance":"Asigna especie y anota sustrato, tamaño de maceta y exposición. Ajusta límites después de observar varios ciclos de riego."},
+  {"id":"tomato","name":"Tomate","scientific_name":"Solanum lycopersicum","guidance":"Observa humedad de la zona de raíces y continuidad del riego. Un sensor puntual no representa toda la huerta."},
+  {"id":"basil","name":"Albahaca","scientific_name":"Ocimum basilicum","guidance":"Observa el secado del sustrato y el drenaje. La lectura relativa depende de esta maceta y su calibración."},
+  {"id":"rosemary","name":"Romero","scientific_name":"Salvia rosmarinus","guidance":"Presta atención al drenaje y a la duración de periodos húmedos. No compares porcentajes de distintos sustratos."},
+  {"id":"monstera","name":"Monstera","scientific_name":"Monstera deliciosa","guidance":"Registra exposición, sustrato y ciclos de secado. Lux es una aproximación de luz visible, no PAR ni fotosíntesis."},
+  {"id":"custom","name":"Otra especie / perfil propio","scientific_name":"","guidance":"Escribe la especie en la etiqueta del nodo y configura umbrales locales. No hay identificación automática ni límites universales."}
+]
