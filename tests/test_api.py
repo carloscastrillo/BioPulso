@@ -185,3 +185,23 @@ def test_camera_pipeline_and_user_threshold(client):
     assert client.patch("/api/v1/nodes/camera-01", headers=admin(), json={"trap_review_pct": 40.0}).status_code == 200
     assert client.get("/api/v1/nodes", headers=admin()).json()[0]["observation"]["status"] == "observing"
     assert client.get("/api/v1/nodes/camera-01/trap/image", headers=admin()).headers["content-type"] == "image/jpeg"
+
+
+def test_four_points_on_one_hub_keep_individual_data_and_credentials(client):
+    # One physical boot, four logical plants. Global hub sequence may have gaps
+    # for a particular plant; each retains its own calibration and history.
+    auths = [node(client, f"hub-plant-{i}") for i in range(4)]
+    for cycle in range(2):
+        for i, auth in enumerate(auths):
+            payload = reading(node_id=f"hub-plant-{i}", boot_id="shared-hub-boot-01",
+                              sequence=4 * cycle + i, soil_raw=2100 + i * 100,
+                              soil_temp_c=18.0 + i, soil_moisture_pct=30.0 + i * 10,
+                              calibration_id=f"substrate-{i}")
+            response = client.post("/api/v1/readings", headers=auth, json=payload)
+            assert response.status_code == 201
+            assert client.post("/api/v1/readings", headers=auth, json=payload).json()["duplicate"]
+            assert client.post("/api/v1/readings", headers=auths[(i + 1) % 4], json=payload).status_code == 403
+    for i in range(4):
+        history = client.get(f"/api/v1/nodes/hub-plant-{i}/readings", headers=admin()).json()
+        assert len(history) == 2
+        assert all(r["soil_temp_c"] == 18.0 + i and r["calibration_id"] == f"substrate-{i}" for r in history)

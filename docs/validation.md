@@ -5,10 +5,11 @@ PlatformIO 6.2.0, OpenSCAD 2021.01 portátil oficial.
 
 | Comprobación | Resultado |
 |---|---|
-| API, persistencia, permisos y visión | **57 pruebas pasadas** |
+| API, persistencia, permisos y visión | **58 pruebas pasadas**, incluido hub de cuatro plantas |
 | Ruff, Python | Sin errores detectados |
 | Sintaxis JavaScript | Correcta con `node --check` |
-| Sensor ESP32 DevKit | Compilación correcta, RAM 48 036 B / flash 949 781 B |
+| Sensor ESP32 DevKit | Compilación correcta del modo individual revisado |
+| Hub ESP32 de cuatro plantas | Compilación correcta, RAM 48 780 B / flash 950 513 B |
 | Cámara AI Thinker ESP32-CAM | Compilación correcta, RAM 43 512 B / flash 729 485 B |
 | Simulación HTTP real | 3 sensores, 72 lecturas y una cámara; tarjeta sintética medida al 10 % |
 | Navegador Chromium | Login, cuatro nodos, detalle/historial, imagen, móvil sin desbordamiento ni errores JS |
@@ -25,10 +26,17 @@ La visión se prueba con 0/10/30 % de área sintética conocida, impresión prev
 exposición moderada, iluminación incompatible, movimiento, desenfoque, ausencia
 de tarjeta y reflejos. Esto no sustituye fotografías de insectos reales.
 
+Revisión del hub: cuatro nodos con el mismo boot físico, secuencia global, dos
+ciclos por planta, temperaturas/calibraciones distintas, reintentos idempotentes y
+rechazo del token de otra planta. Ambos modos `sensor` y `sensor_hub` compilan en
+local. El hub físico, su alimentación y cables siguen pendientes de ensayo.
+
 Verificación remota del código en commit `2648c180660a1f2af7e08f8c7fc1672b3fcb548e`:
 [GitHub Actions 40852841350](https://github.com/carloscastrillo/BioPulso/actions/runs/40852841350),
 con resultado `success` en software, firmware sensor y firmware camera.
-Las actualizaciones posteriores de documentación no cambian ese código validado.
+Esa ejecución corresponde a la versión anterior al hub. La revisión del hub tiene
+pruebas locales propias y amplía la matriz de CI; su resultado remoto se registra
+después de publicar. No se reutiliza una compilación previa como prueba del hub.
 Se comprobaron además enlaces locales y ausencia de archivos privados/clave local
 en los archivos versionados. El repositorio personal está configurado como privado.
 

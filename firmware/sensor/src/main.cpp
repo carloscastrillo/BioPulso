@@ -13,26 +13,25 @@
 #include <time.h>
 
 #include "settings.h"
+#include "points.h"
 
 namespace {
-constexpr uint8_t kSoilPin = 34; // ADC1: usable while Wi-Fi is enabled.
-constexpr uint8_t kOneWirePin = 4;
 constexpr uint8_t kSdaPin = 21;
 constexpr uint8_t kSclPin = 22;
 constexpr uint8_t kSht31Address = 0x44;
 constexpr uint8_t kBh1750Address = 0x23;
-constexpr size_t kQueueSize = 12; // 1 hour at the default sample interval, in RAM.
+constexpr size_t kQueueSize = 12 * kPointCount; // 12 readings per point in RAM.
 constexpr uint32_t kWifiTimeoutMs = 15000;
 constexpr uint32_t kClockTimeoutMs = 10000;
 constexpr uint32_t kHttpTimeoutMs = 6000;
 
-OneWire oneWire(kOneWirePin);
 char bootId[33] = {};
 uint64_t sequence = 0;
 uint64_t nextSampleMs = 0;
 uint64_t nextSendMs = 0;
 uint8_t retryExponent = 0;
-String queue[kQueueSize];
+struct PendingReading { String payload; size_t pointIndex = 0; };
+PendingReading queue[kQueueSize];
 size_t queueHead = 0;
 size_t queueCount = 0;
 bool networkEnabled = false;
@@ -64,12 +63,19 @@ bool privateIpv4(const String &host) {
 }
 
 bool configureNetwork() {
-  if (strlen(BIOPULSO_WIFI_SSID) == 0 ||
-      strlen(BIOPULSO_NODE_TOKEN) < 32 || !safeNodeId(BIOPULSO_NODE_ID)) {
-    return false;
+  if (strlen(BIOPULSO_WIFI_SSID) == 0) return false;
+  for (size_t i = 0; i < kPointCount; ++i) {
+    const PointConfig &point = kPoints[i];
+    if (strlen(point.token) < 32 || !safeNodeId(point.nodeId)) return false;
+    const String credential = point.token;
+    if (credential.indexOf('\r') >= 0 || credential.indexOf('\n') >= 0) return false;
+    const uint8_t expectedSoil[] = {34, 35, 32, 33};
+    const uint8_t expectedTemperature[] = {4, 16, 17, 25};
+    if (point.soilPin != expectedSoil[i] || point.temperaturePin != expectedTemperature[i]) return false;
+    for (size_t j = 0; j < i; ++j) {
+      if (strcmp(point.nodeId, kPoints[j].nodeId) == 0 || strcmp(point.token, kPoints[j].token) == 0) return false;
+    }
   }
-  const String token = BIOPULSO_NODE_TOKEN;
-  if (token.indexOf('\r') >= 0 || token.indexOf('\n') >= 0) return false;
   baseUrl = BIOPULSO_SERVER_URL;
   while (baseUrl.endsWith("/")) baseUrl.remove(baseUrl.length() - 1);
   if (baseUrl.indexOf('\r') >= 0 || baseUrl.indexOf('\n') >= 0 ||
@@ -88,20 +94,20 @@ bool configureNetwork() {
   return privateIpv4(host);
 }
 
-bool calibrationValid() {
-  const int dry = BIOPULSO_SOIL_DRY_RAW;
-  const int wet = BIOPULSO_SOIL_WET_RAW;
-  return strlen(BIOPULSO_CALIBRATION_ID) > 0 &&
-         strlen(BIOPULSO_CALIBRATION_ID) <= 64 &&
+bool calibrationValid(const PointConfig &point) {
+  const int dry = point.dryRaw;
+  const int wet = point.wetRaw;
+  return strlen(point.calibrationId) > 0 &&
+         strlen(point.calibrationId) <= 64 &&
          dry > 20 && dry < 4075 && wet > 20 && wet < 4075 &&
          dry - wet >= 100; // This capacitive probe decreases with moisture.
 }
 
-int readSoilRaw() {
+int readSoilRaw(const PointConfig &point) {
   uint16_t values[21];
-  analogRead(kSoilPin); // discard first conversion after channel selection
+  analogRead(point.soilPin); // discard first conversion after channel selection
   for (auto &value : values) {
-    value = analogRead(kSoilPin);
+    value = analogRead(point.soilPin);
     delay(3);
   }
   std::sort(std::begin(values), std::end(values));
@@ -115,10 +121,10 @@ int readSoilRaw() {
   return median;
 }
 
-float moistureIndex(int raw) {
-  if (raw < 0 || !calibrationValid()) return NAN;
-  const float span = BIOPULSO_SOIL_DRY_RAW - BIOPULSO_SOIL_WET_RAW;
-  const float index = 100.0f * (BIOPULSO_SOIL_DRY_RAW - raw) / span;
+float moistureIndex(int raw, const PointConfig &point) {
+  if (raw < 0 || !calibrationValid(point)) return NAN;
+  const float span = point.dryRaw - point.wetRaw;
+  const float index = 100.0f * (point.dryRaw - raw) / span;
   // More than 20% beyond the calibration span needs inspection/recalibration.
   if (index < -20.0f || index > 120.0f) {
     Serial.println("sensor: soil reading outside calibration tolerance");
@@ -127,7 +133,8 @@ float moistureIndex(int raw) {
   return std::max(0.0f, std::min(100.0f, index));
 }
 
-float readSoilTemperature() {
+float readSoilTemperature(const PointConfig &point) {
+  OneWire oneWire(point.temperaturePin);
   uint8_t address[8];
   oneWire.reset_search();
   if (!oneWire.search(address) || OneWire::crc8(address, 7) != address[7] ||
@@ -215,14 +222,14 @@ void setFinite(JsonDocument &document, const char *key, float value) {
   else document[key] = nullptr;
 }
 
-String samplePayload() {
+String samplePayload(const PointConfig &point) {
   const uint64_t sampleTime = uptimeMs();
-  const int raw = readSoilRaw();
+  const int raw = readSoilRaw(point);
   float airTemperature, airHumidity;
   readAir(airTemperature, airHumidity);
   JsonDocument document;
   document["schema_version"] = 1;
-  document["node_id"] = BIOPULSO_NODE_ID;
+  document["node_id"] = point.nodeId;
   document["boot_id"] = bootId;
   document["sequence"] = sequence++;
   document["uptime_ms"] = sampleTime;
@@ -236,33 +243,35 @@ String samplePayload() {
   } else document["observed_at"] = nullptr;
   if (raw < 0) document["soil_raw"] = nullptr;
   else document["soil_raw"] = raw;
-  setFinite(document, "soil_moisture_pct", moistureIndex(raw));
-  setFinite(document, "soil_temp_c", readSoilTemperature());
+  setFinite(document, "soil_moisture_pct", moistureIndex(raw, point));
+  setFinite(document, "soil_temp_c", readSoilTemperature(point));
   setFinite(document, "air_temp_c", airTemperature);
   setFinite(document, "air_humidity_pct", airHumidity);
   setFinite(document, "illuminance_lux", readIlluminance());
   if (WiFi.status() == WL_CONNECTED) document["rssi_dbm"] = WiFi.RSSI();
   else document["rssi_dbm"] = nullptr;
-  if (calibrationValid()) document["calibration_id"] = BIOPULSO_CALIBRATION_ID;
+  if (calibrationValid(point)) document["calibration_id"] = point.calibrationId;
   else document["calibration_id"] = nullptr;
   String payload;
   serializeJson(document, payload);
   return payload;
 }
 
-void enqueue(const String &payload) {
+void enqueue(const String &payload, size_t pointIndex) {
   if (queueCount == kQueueSize) {
     Serial.println("queue: full; oldest unsent reading discarded");
-    queue[queueHead] = String();
+    queue[queueHead].payload = String();
     queueHead = (queueHead + 1) % kQueueSize;
     --queueCount;
   }
-  queue[(queueHead + queueCount) % kQueueSize] = payload;
+  PendingReading &slot = queue[(queueHead + queueCount) % kQueueSize];
+  slot.payload = payload;
+  slot.pointIndex = pointIndex;
   ++queueCount;
 }
 
 void popQueue() {
-  queue[queueHead] = String();
+  queue[queueHead].payload = String();
   queueHead = (queueHead + 1) % kQueueSize;
   --queueCount;
   retryExponent = 0;
@@ -290,7 +299,7 @@ bool syncClockForTls() {
   return time(nullptr) >= 1704067200;
 }
 
-int postReading(const String &payload) {
+int postReading(const PendingReading &reading) {
   HTTPClient http;
   WiFiClient plainClient;
   WiFiClientSecure secureClient;
@@ -312,8 +321,8 @@ int postReading(const String &payload) {
   }
   if (!opened) return -1;
   http.addHeader("Content-Type", "application/json");
-  http.addHeader("Authorization", String("Bearer ") + BIOPULSO_NODE_TOKEN);
-  const int status = http.POST(payload);
+  http.addHeader("Authorization", String("Bearer ") + kPoints[reading.pointIndex].token);
+  const int status = http.POST(reading.payload);
   http.end();
   return status;
 }
@@ -357,9 +366,11 @@ void setup() {
   for (size_t i = 0; i < sizeof(randomBytes); ++i) {
     snprintf(bootId + 2 * i, 3, "%02x", randomBytes[i]);
   }
-  pinMode(kSoilPin, INPUT);
   analogReadResolution(12);
-  analogSetPinAttenuation(kSoilPin, ADC_11db);
+  for (const auto &point : kPoints) {
+    pinMode(point.soilPin, INPUT);
+    analogSetPinAttenuation(point.soilPin, ADC_11db);
+  }
   Wire.begin(kSdaPin, kSclPin, 100000);
   Wire.setTimeOut(50);
   networkEnabled = configureNetwork();
@@ -368,8 +379,11 @@ void setup() {
   } else if (!useTls) {
     Serial.println("network: explicit LAN HTTP bench mode; token is not encrypted");
   }
-  Serial.println(calibrationValid() ? "soil: calibration configured" :
-                                    "soil: uncalibrated; humidity index will be null");
+  Serial.printf("BioPulso: %u independent soil points\n", static_cast<unsigned>(kPointCount));
+  for (const auto &point : kPoints) {
+    Serial.println(calibrationValid(point) ? "soil: calibration configured" :
+                                          "soil: uncalibrated; humidity index will be null");
+  }
   delay(1000); // initial power stabilization; validate settling time on real hardware
 }
 
@@ -377,9 +391,11 @@ void loop() {
   const uint64_t now = uptimeMs();
   if (now >= nextSampleMs) {
     nextSampleMs = now + BIOPULSO_SAMPLE_INTERVAL_MS;
-    const String payload = samplePayload();
-    Serial.println(payload); // no tokens, passwords or CA material in diagnostics
-    if (networkEnabled) enqueue(payload);
+    for (size_t i = 0; i < kPointCount; ++i) {
+      const String payload = samplePayload(kPoints[i]);
+      Serial.println(payload); // no tokens, passwords or CA material in diagnostics
+      if (networkEnabled) enqueue(payload, i);
+    }
   }
   sendQueued();
   delay(20);

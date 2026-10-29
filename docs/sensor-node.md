@@ -10,6 +10,11 @@ La versión inicial usa alimentación USB 5 V continua, toma muestras cada cinco
 minutos y funciona sin la PS4. Compilar el código no demuestra que el montaje
 físico sea correcto; las pruebas de campo siguen pendientes.
 
+Para compartir placa/caja entre hasta cuatro plantas próximas manteniendo sondas
+individuales, usar [modo hub](shared-hub.md). En esta guía, la compilación/carga
+individual se selecciona con `-e sensor`. El archivo `secrets.h` de un hub se basa
+en `secrets.hub.example.h`; no es la misma configuración individual.
+
 ## Cableado
 
 Montar sin alimentación y verificar continuidad y polaridad con multímetro. Los

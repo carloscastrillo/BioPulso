@@ -69,3 +69,11 @@ un umbral visual de mantenimiento editable, no biológico. Rotación de credenci
 fecha y unidad. No genera nutrientes ni sustituye análisis de laboratorio.
 
 API y panel no tienen dependencias de PS4. No se configura la consola aquí.
+
+## Controladora compartida
+
+El hub expone hasta cuatro nodos lógicos de tipo sensor. Cada POST conserva el
+node_id y token de ese punto; no se autoriza un token general del hub para escribir
+otros IDs. El boot_id físico puede coincidir entre esos nodos y la secuencia global
+puede saltar números en cada historial. La unicidad incluye node_id, por lo que
+se mantienen reintentos y calibraciones individuales sin un nuevo contrato.

@@ -1,5 +1,20 @@
 # Arquitectura y decisiones
 
+## Revisión de coste: controlador compartido
+
+`sensor_hub` mantiene hasta cuatro pares de humedad/temperatura con IDs, tokens,
+perfiles y calibraciones propios en un solo ESP32 WROOM. La API ve cuatro nodos
+lógicos y no cambia. Se comparten caja, conexión y fuente; la pérdida de ese equipo
+afecta al grupo. Para macetas separadas o independencia de radio/fallo se mantiene
+el modo individual. Ver [guía del hub](shared-hub.md) y [BOM](bom.md).
+
+El diagrama inferior muestra la modalidad de nodos individuales y las conexiones
+del servidor; un hub puede reemplazar varios emisores de suelo próximos. No
+compartir temperatura de raíz, humedad o calibración entre plantas. Ambiente/luz
+solo se comparte si es representativo. Cada trampa observada requiere su escena.
+pH/EC automático se mantiene como requisito pendiente; el registro manual actual
+es una modalidad distinta. No se considera que el precio del núcleo cubra todo.
+
 ```mermaid
 flowchart LR
     S1[ESP32 · suelo planta 1] -->|Wi-Fi 2,4 GHz · HTTPS · token 1| API
@@ -41,6 +56,12 @@ además de `uptime_ms`. La hora de recepción se almacena separada. Si no se con
 fecha de muestreo el panel advierte la incertidumbre. Las muestras atrasadas no
 se presentan como estado actual. Los reintentos mantienen la misma identidad y
 contenido. Una secuencia con contenido distinto devuelve 409.
+
+En hub, la cola tiene 12 × número de puntos entradas y conserva el índice de
+credencial junto al payload. Cada punto mantiene sus 12 oportunidades de muestreo
+en la secuencia normal del grupo; la cola sigue siendo global y volátil. El mapa
+de pines está en la guía del hub. Los datos ambientales activados proceden de una
+ubicación compartida, no de cuatro sensores independientes.
 
 Por nodo se conservan las 10 000 últimas lecturas (~34 días a cinco minutos), la
 última foto y una referencia de tarjeta. No hay archivo histórico de imágenes ni

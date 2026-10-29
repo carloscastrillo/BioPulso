@@ -1,5 +1,12 @@
 # BioPulso — plan de entrega
 
+## Revisión de coste sin recortar funciones
+
+- [x] Implementar controladora compartida de hasta cuatro puntos de suelo.
+- [x] Mantener IDs, tokens, calibración, temperatura e historial por planta.
+- [x] Rehacer README y presupuesto distinguiendo núcleo, funciones compartidas y pendientes.
+- [ ] Compilar ambos modos, probar aislamiento y publicar en GitHub.
+
 - [x] Elegir nombre con el usuario y verificar acceso a su cuenta personal.
 - [x] Contrastar sensores, límites agronómicos, costes y diseño exterior con fuentes primarias.
 - [x] Definir contrato de datos versionado, identificación de nodos y seguridad.
