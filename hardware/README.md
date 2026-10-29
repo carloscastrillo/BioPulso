@@ -2,6 +2,10 @@
 
 Diseño original paramétrico en `biopulso.scad`, en milímetros. Es un prototipo sin ensayo físico ni clasificación IP. Para exterior permanente se recomienda caja comercial de policarbonato UV con junta y prensaestopas; las piezas impresas aportan soporte, visera y sujeción de la trampa. PLA se reserva para comprobar formas en interior; preferir ASA para sol o PETG en ubicación protegida.
 
+![Vista explotada digital de la cápsula](renders/assembly.png)
+
+La vista es un render del CAD, no una fotografía de una unidad construida.
+
 ## Archivos y piezas
 
 | `part` | Función | Cantidad |

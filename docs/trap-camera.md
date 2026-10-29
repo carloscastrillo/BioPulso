@@ -66,6 +66,10 @@ buffer en PSRAM, sin vídeo continuo. No se ha medido consumo ni autonomía de p
 Enviar primero una imagen JPEG al endpoint del [contrato](contract.md). Después,
 con token de administrador:
 
+Para subida manual: máximo 2 MiB, lados de hasta 2048 px y menos de 4 millones de
+píxeles. Usar imagen ya orientada físicamente, sin rotación EXIF pendiente; el
+análisis utiliza los píxeles originales. El firmware entrega 800×600 sin EXIF.
+
 ```http
 POST /api/v1/nodes/trampa-01/trap/calibrate
 Authorization: Bearer <admin-token>

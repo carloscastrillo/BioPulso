@@ -8,7 +8,7 @@
 - [x] Implementar análisis calibrado de ocupación de trampa y sus pruebas.
 - [x] Entregar BOM, cableado, carcasa paramétrica y guía de montaje/calibración.
 - [x] Ejecutar pruebas de software, compilaciones y demostración de extremo a extremo.
-- [ ] Revisar privacidad y secretos, publicar commits y verificar remoto.
+- [x] Revisar privacidad y secretos, publicar commits y verificar remoto.
 
 ## Alcance y límites
 
@@ -21,4 +21,7 @@ como posible anfitrión Linux futuro, sin modificar la consola en esta entrega.
 
 57 pruebas pasadas, ambos firmwares compilados, ocho STL cerrados y demo HTTP con
 cuatro nodos. Navegador de escritorio/móvil comprobado. Las validaciones físicas
-siguen pendientes y constan en docs/field-validation.md. Publicación y CI en curso.
+siguen pendientes y constan en docs/field-validation.md. Publicado en el repositorio
+personal privado carloscastrillo/BioPulso. CI remota 40852841350: software y ambos
+firmwares correctos. Commit de código verificado: 2648c18. La entrega digital no
+se confunde con un aparato físicamente ensamblado.

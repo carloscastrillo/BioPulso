@@ -15,7 +15,7 @@ PlatformIO 6.2.0, OpenSCAD 2021.01 portátil oficial.
 | OpenSCAD | Ocho STL exportados; geometrías simples según CGAL |
 | Mallas STL | Ocho con volumen no nulo y dos caras por arista |
 | Vista mecánica | Render PNG inspeccionado; ajuste/impresión pendientes |
-| GitHub Actions | Se consulta después de publicar; no se deduce de las pruebas locales |
+| GitHub Actions (Ubuntu limpio) | **Software y dos firmwares correctos**, ejecución enlazada debajo |
 
 Las pruebas cubren: aislamiento de credenciales por nodo, rotación, reintentos
 idempotentes, rechazo de secuencia con otro contenido, JSON duplicado/NaN,
@@ -24,6 +24,13 @@ de tamaño de imagen, copia SQLite e integración de calibración de cámara.
 La visión se prueba con 0/10/30 % de área sintética conocida, impresión previa,
 exposición moderada, iluminación incompatible, movimiento, desenfoque, ausencia
 de tarjeta y reflejos. Esto no sustituye fotografías de insectos reales.
+
+Verificación remota del código en commit `2648c180660a1f2af7e08f8c7fc1672b3fcb548e`:
+[GitHub Actions 40852841350](https://github.com/carloscastrillo/BioPulso/actions/runs/40852841350),
+con resultado `success` en software, firmware sensor y firmware camera.
+Las actualizaciones posteriores de documentación no cambian ese código validado.
+Se comprobaron además enlaces locales y ausencia de archivos privados/clave local
+en los archivos versionados. El repositorio personal está configurado como privado.
 
 Avisos conocidos de herramientas: OneWire 2.3.8 emite dos avisos de macros en su
 código de terceros al compilar con esta plataforma; compilación termina correcta.
