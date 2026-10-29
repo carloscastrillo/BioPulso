@@ -2,7 +2,47 @@
 
 Fecha de consulta: 29-10-2026. No se ha realizado ninguna compra. Los importes en EUR son rangos para planificar, salvo donde se indica una tarifa observada; no incluyen portes, herramientas, impresión subcontratada ni posibles mínimos de pedido.
 
-## Primera unidad recomendada
+## Prioridad revisada: nodo económico por planta
+
+El usuario ha señalado que acercarse a 100 EUR por unidad contradice el objetivo de
+piezas baratas y varias plantas. El rango anterior era conservador y no debe ser
+el presupuesto de referencia para replicar. Nueva meta: **15–25 EUR de materiales
+por nodo de humedad + temperatura**, reutilizando/compartiendo alimentación y con
+portes, herramientas y mano de obra aparte. Es una estimación, no una cesta cerrada.
+
+| Componente | EUR | Tipo de importe |
+|---|---:|---|
+| ESP32 DevKit V1 WROOM clásico | 5,90 | Observado en Electrohobby, IVA incluido |
+| Humedad capacitiva genérica V1.2 | 2,00 | Observado en Electrónica Caballero, IVA incluido |
+| DS18B20 encapsulado de tres hilos | 3–5 | Estimación; no confundir con chip TO-92 desnudo |
+| Caja pequeña de registro con cierre | 2,46 | Ejemplo de catálogo IP65; verificar dimensiones y aptitud UV |
+| Divisor, filtro, pull-up, cables y entradas | 1,50–3 | Estimación prorrateada de lote |
+| Sujeción/visera sencilla | 1–4 | Estimación de materiales propios |
+| **Suma de referencias y estimaciones** | **15,86–22,36** | Se reserva **15–25** como meta de planificación |
+
+Fuentes de precios consultadas 29-10-2026:
+[ESP32](https://www.electrohobby.es/138-esp32),
+[sensor V1.2](https://electronicacaballero.com/sensor-capacitivo-de-humedad-de-suelo-v12),
+[cajas](https://faselectricidad.com/categoria-producto/cuadros-y-cajas/cajas-de-registro/superficie/).
+Son proveedores distintos: no se han añadido sus portes ni supuesto envío gratuito.
+Una fuente nueva, cableado largo, instalación exterior de alimentación o servicio
+de impresión incrementan el coste; no se esconden como ahorro por unidad.
+
+**Compromiso:** la sonda V1.2 tiene electrónica expuesta y no equivale al SEN0308
+encapsulado. Es candidata para un piloto económico; su vida útil exterior está
+pendiente de ensayo. Proteger la parte electrónica, conectores y cantos; no asumir
+que barniz o una caja convierten el conjunto en sumergible. Mantener la marca de
+inserción. Cualquier recubrimiento puede alterar calibración: probar antes de replicar.
+La caja barata tampoco equivale a una envolvente UV de gama superior.
+
+El cableado ADC1/divisor y el método de calibración pueden reutilizarse si se
+verifican alimentación, tensión de salida y sentido de respuesta del módulo real.
+El vendedor declara 3,3–5 V y salida 0–3 V. No hay validación eléctrica/física de
+ese clon en esta entrega. El firmware existente requiere que la lectura disminuya
+al aumentar humedad; comprobarlo. Cámara, luz y ambiente se comparten por zona
+cuando sea representativo, y pH/EC permanece como equipo de muestreo compartido.
+
+## Alternativa de mayor protección: presupuesto anterior
 
 | Componente | Cantidad | EUR estimados | Selección y motivo |
 |---|---:|---:|---|

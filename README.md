@@ -67,10 +67,13 @@ Para ejecutar y preparar HTTPS, ver [guía del servidor](docs/server.md).
 
 ## Construir la primera unidad
 
-Presupuesto estimado del **nodo exterior base: 51–94 EUR**, incluyendo fuente,
-sondas y caja. Con fuente existente: 45–82 EUR. Cámara por trampa: aproximadamente
-27–58 EUR adicionales, más programador compartido. Portes, herramientas y servicio
-de impresión aparte; [BOM con desglose y fuentes](docs/bom.md).
+Prioridad de coste revisada: **meta 15–25 EUR de materiales por nodo económico** de
+humedad y temperatura, con alimentación existente/compartida, portes y herramientas
+aparte. La sonda genérica barata es candidata para piloto; su durabilidad exterior
+no está validada. El presupuesto conservador anterior de 51–94 EUR, con sonda
+encapsulada, caja UV y fuente propia, queda como alternativa de mayor protección.
+Cámara por trampa/zona y medidores pH/EC compartidos, sin duplicarlos por planta.
+Consultar [BOM revisada, fuentes y compromisos](docs/bom.md) antes de comprar.
 
 1. Comprar una sola unidad del nodo base, comprobar revisión y pinout.
 2. Seguir [montaje y cableado](docs/assembly.md), con electrónica sobre el suelo.
