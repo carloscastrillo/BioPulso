@@ -1,5 +1,10 @@
 # Componentes y coste de BioPulso
 
+Para comprar por cantidades y con enlaces directos, ver la
+[lista de compra revisada el 30-10-2026](shopping-list.md). Esta lista recoge
+precios concretos nuevos para DS18B20, SHT31 y BH1750; los rangos siguientes
+siguen siendo planificación de arquitectura, no cotizaciones de compra cerradas.
+
 Actualización: **29-10-2026**. Optimización por controladora compartida, conservando
 las medidas individuales. Todos los rangos en EUR son estimaciones de materiales,
 salvo los precios observados identificados. No hay compra ni cesta entregada cerrada.

@@ -185,6 +185,7 @@ y escenas visuales válidas de imágenes que deben revisarse.
 
 | Documento | Contenido |
 |---|---|
+| [Lista de compra](docs/shopping-list.md) | Cantidades y enlaces para cuatro plantas, ambiente/luz y una trampa |
 | [BOM](docs/bom.md) | Presupuesto por grupo/planta, costes compartidos y fuentes |
 | [Hub compartido](docs/shared-hub.md) | Pines, credenciales y montaje de 1–4 plantas |
 | [Arquitectura](docs/architecture.md) | Transporte, almacenamiento y futuro anfitrión |
